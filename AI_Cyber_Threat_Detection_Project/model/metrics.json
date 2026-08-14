@@ -1,0 +1,14 @@
+{
+  "accuracy": 0.9895833333333334,
+  "test_samples": 480,
+  "features": [
+    "failed_logins",
+    "requests_per_min",
+    "unique_destinations",
+    "bytes_out",
+    "new_processes",
+    "dns_queries",
+    "port_events",
+    "login_hour"
+  ]
+}

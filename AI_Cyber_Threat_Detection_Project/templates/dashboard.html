@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard | CyberGuard AI</title><link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}"></head><body>
+<nav class="nav"><a class="brand" href="{{url_for('index')}}">Cyber<span>Guard AI</span></a>
+<div class="links">{% if session.get('user_id') %}<a href="{{url_for('dashboard')}}">Dashboard</a><a href="{{url_for('detect')}}">Detect</a><a href="{{url_for('history')}}">History</a><a href="{{url_for('logout')}}">Logout</a>{% else %}<a href="{{url_for('login')}}">Login</a><a class="btn" href="{{url_for('register')}}">Register</a>{% endif %}</div></nav>
+
+<main class="container"><h1>Security Dashboard</h1><p class="muted">Welcome, {{session.get('user_name')}}</p>
+<div class="grid" style="margin:25px 0"><div class="card"><div class="muted">Model test accuracy</div><div class="stat">{{"%.1f"|format(metrics.accuracy*100)}}%</div></div>
+<div class="card"><div class="muted">Latest event</div><div class="stat">{% if rows %}{{rows[0].label}}{% else %}—{% endif %}</div></div>
+<div class="card"><div class="muted">Latest risk score</div><div class="stat">{% if rows %}{{rows[0].risk_score}}/100{% else %}—{% endif %}</div></div></div>
+<div class="card"><h2>Recent Events</h2>{% if rows %}<div class="table"><table><tr><th>Date</th><th>Result</th><th>Risk</th><th>Confidence</th></tr>
+{% for r in rows %}<tr><td>{{r.created_at}}</td><td>{{r.label}}</td><td>{{r.risk_score}}</td><td>{{r.confidence}}%</td></tr>{% endfor %}</table></div>{% else %}<p class="muted">No events yet.</p>{% endif %}
+<br><a class="btn" href="{{url_for('detect')}}">Analyze Event</a></div></main><footer class="footer">Educational defensive-security prototype. It does not perform exploitation or offensive actions.</footer></body></html>
