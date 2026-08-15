@@ -157,8 +157,11 @@ def history():
                         (session["user_id"],)).fetchall()
     conn.close()
     return render_template("history.html", rows=rows)
+@app.route("/")
+def home():
+    return render_template("index.html")
 
-# if __name__ == "__main__":
-#     app.run(host="0.0.0.0", port=5000)
+  
+
 if __name__ == "_main_":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host="0.0.0.0", port=5000)  
