@@ -1,8 +1,25 @@
 # AI-Based Cyber Threat Detection System
+## 🌐 Live Demo
+
+🚀 [Open Live Project](https://aisecuritythreatdetectionprojectmuhammad.onrender.com)
 
 A college-level full-stack defensive cybersecurity + AIML prototype.
 
 ## Included
+## 🛠️ Technologies Used
+
+- Python
+- Flask
+- Pandas
+- NumPy
+- Scikit-learn
+- Random Forest
+- SQLite
+- HTML
+- CSS
+- JavaScript
+- Joblib
+- Gunicorn
 
 - Synthetic network telemetry dataset
 - Random Forest ML classifier
@@ -45,3 +62,7 @@ Telemetry -> preprocessing -> ML classifier -> confidence/risk indicator -> Flas
 ## Patent note
 
 This project is not a patentability opinion. Existing cyber-threat detection systems and patents are numerous. Before claiming novelty or filing, conduct a professional prior-art search and consult a registered patent professional. Do not publicly disclose a proposed novel invention before obtaining appropriate IP advice.
+## 👨‍💻 Author
+
+*Md Shakib*  
+B.Tech — Artificial Intelligence & Machine Learning
